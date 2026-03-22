@@ -4,13 +4,8 @@ class ApplicationController < ActionController::Base
   private
 
   def current_user
-    return nil unless session[:user_email]
-    {
-      id: session[:user_id],
-      email: session[:user_email],
-      name: session[:user_name],
-      avatar: session[:user_avatar]
-    }
+    return nil unless session[:user_db_id]
+    @current_user ||= User.find_by(id: session[:user_db_id])
   end
 
   def require_zuken!
