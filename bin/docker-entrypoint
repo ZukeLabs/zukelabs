@@ -1,5 +1,8 @@
 #!/bin/bash -e
 
+# Map Railway's PORT to Thruster's HTTP_PORT.
+export HTTP_PORT="${PORT:-80}"
+
 # Enable jemalloc for reduced memory usage and latency.
 if [ -z "${LD_PRELOAD+x}" ]; then
     LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
