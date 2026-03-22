@@ -3,7 +3,7 @@ class DashboardController < ApplicationController
 
   def index
     u = current_user
-    members = User.order(:name).map do |m|
+    members = User.order(:id).map do |m|
       { id: m.id, name: m.name, email: m.email, avatar: m.avatar_url, joined_at: m.first_login_at }
     end
     projects = Project.order(created_at: :desc).map do |p|
