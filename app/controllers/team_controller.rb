@@ -2,7 +2,7 @@ class TeamController < ApplicationController
   before_action :require_zuken!
 
   def index
-    members = User.order(:name).map do |u|
+    members = User.order(:id).map do |u|
       { id: u.id, name: u.name, email: u.email, avatar: u.avatar_url, joined_at: u.first_login_at }
     end
 

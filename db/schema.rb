@@ -10,9 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_22_095027) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_22_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "projects", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "project_type", default: 0, null: false
+    t.integer "status", default: 0, null: false
+    t.string "backend_host"
+    t.string "frontend_host"
+    t.string "tech_stack", default: [], array: true
+    t.decimal "monthly_cost", precision: 10, scale: 2
+    t.date "started_at"
+    t.date "finished_at"
+    t.string "secrets_location"
+    t.string "github_url"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "uid"
