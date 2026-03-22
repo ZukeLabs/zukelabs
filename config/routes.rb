@@ -11,7 +11,8 @@ Rails.application.routes.draw do
 
   # Hidden zuken login — not linked from public nav
   get  "/zuken",          to: "zuken#login",    as: :zuken_login
-  post "/auth/google_oauth2/callback", to: "auth#google_callback"
+  # Google redirects here with GET; keep POST for compatibility with some setups
+  match "/auth/google_oauth2/callback", to: "auth#google_callback", via: %i[get post]
   get  "/auth/failure",   to: "auth#failure",   as: :auth_failure
   delete "/zuken/logout", to: "zuken#logout",   as: :zuken_logout
 
