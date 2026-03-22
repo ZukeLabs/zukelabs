@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Start Rails + Vite dev server together
+exec foreman start -f Procfile.dev "$@"

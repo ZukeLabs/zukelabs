@@ -1,0 +1,42 @@
+#!/bin/bash
+# Run this script to set up the PostgreSQL database for ZukeLabs development.
+# Usage: bash bin/setup_db [postgres_password]
+
+set -e
+
+PG_PASS="${1:-}"
+DB_USER="${DB_USERNAME:-$USER}"
+
+echo "Setting up PostgreSQL for ZukeLabs..."
+echo "Database user: $DB_USER"
+
+if [ -n "$PG_PASS" ]; then
+  PGPASSWORD="$PG_PASS" psql -U postgres -h 127.0.0.1 <<SQL
+DO \$\$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '$DB_USER') THEN
+    CREATE USER "$DB_USER" WITH CREATEDB;
+  END IF;
+END
+\$\$;
+SQL
+  echo "User '$DB_USER' ready."
+else
+  echo ""
+  echo "No postgres password provided. Trying peer auth..."
+  echo "If this fails, run: bash bin/setup_db <your-postgres-password>"
+  sudo -u postgres psql <<SQL
+DO \$\$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '$DB_USER') THEN
+    CREATE USER "$DB_USER" WITH CREATEDB;
+  END IF;
+END
+\$\$;
+SQL
+fi
+
+echo "Creating databases..."
+bundle exec rails db:create
+
+echo "Done! Run 'bin/dev' to start the server."

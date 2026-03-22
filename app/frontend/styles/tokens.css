@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   ZUKELABS DESIGN TOKENS
+   A complete color system — change a value here, it updates everywhere.
+   =============================================================================
+
+   FONT FAMILIES
+   - --font-display  → Syne (headings, hero text, nav brand, section titles)
+   - --font-body     → DM Sans (body copy, descriptions, UI labels)
+   - --font-mono     → DM Mono (code snippets, badges, technical labels, stats)
+
+   ============================================================================= */
+
+:root {
+
+  /* ---------------------------------------------------------------------------
+     BRAND COLORS
+     ---------------------------------------------------------------------------
+     Primary Acid: The signature ZukeLabs brand accent.
+     Used for: primary CTA buttons, hover underlines, active nav states,
+               section eyebrows/labels, footer accent, logo mark
+     --------------------------------------------------------------------------- */
+  --color-acid:        #CAFF33;  /* Electric yellow-green — the brand signature */
+  --color-acid-dim:    #A8D41A;  /* Slightly dimmed acid for hover state on acid bg */
+  --color-acid-muted:  rgba(202, 255, 51, 0.12); /* Subtle acid tint for glows/bg highlights */
+
+  /* ---------------------------------------------------------------------------
+     BACKGROUND LAYERS
+     ---------------------------------------------------------------------------
+     Used for layered depth — darkest is the page background, lightest for cards
+     --------------------------------------------------------------------------- */
+  --color-bg-base:     #060709;  /* Root page background — deepest layer */
+  --color-bg-raised:   #0D0E12;  /* Slightly lifted surfaces (nav, section alternates) */
+  --color-bg-card:     #13151C;  /* Card / panel background */
+  --color-bg-card-hover: #191B24; /* Card on hover — subtle lift */
+  --color-bg-overlay:  rgba(6, 7, 9, 0.85); /* Modal/overlay backgrounds */
+
+  /* ---------------------------------------------------------------------------
+     FOREGROUND / TEXT
+     ---------------------------------------------------------------------------
+     Used throughout for text hierarchy
+     --------------------------------------------------------------------------- */
+  --color-text-primary:   #F0F1F5;  /* Primary text — headings, body, labels */
+  --color-text-secondary: #8A8FA8;  /* Secondary text — subtitles, meta info, captions */
+  --color-text-muted:     #4E5268;  /* Muted text — disabled states, placeholder hints */
+  --color-text-inverse:   #060709;  /* Text on acid/bright backgrounds (e.g. button labels) */
+
+  /* ---------------------------------------------------------------------------
+     BORDER
+     ---------------------------------------------------------------------------
+     Used for structural dividers and card outlines
+     --------------------------------------------------------------------------- */
+  --color-border:         #1C1E29;  /* Default border — card edges, section dividers */
+  --color-border-strong:  #2E3147;  /* Stronger border — focused inputs, active cards */
+  --color-border-acid:    rgba(202, 255, 51, 0.3); /* Acid-tinted border — hover on cards */
+
+  /* ---------------------------------------------------------------------------
+     SEMANTIC ACCENT — BLUE
+     ---------------------------------------------------------------------------
+     Used for: secondary CTAs, links in body text, product feature icons
+     --------------------------------------------------------------------------- */
+  --color-blue:           #3B7CFF;  /* Electric blue — secondary accent / links */
+  --color-blue-muted:     rgba(59, 124, 255, 0.12); /* Tinted blue for icon backgrounds */
+
+  /* ---------------------------------------------------------------------------
+     SEMANTIC ACCENT — CORAL
+     ---------------------------------------------------------------------------
+     Used for: "Products" section accent, pricing highlights, featured badges
+     --------------------------------------------------------------------------- */
+  --color-coral:          #FF5C4D;  /* Warm coral/red — products section, featured tags */
+  --color-coral-muted:    rgba(255, 92, 77, 0.12); /* Coral tint for icon backgrounds */
+
+  /* ---------------------------------------------------------------------------
+     SEMANTIC ACCENT — PURPLE
+     ---------------------------------------------------------------------------
+     Used for: consultancy service cards, enterprise features
+     --------------------------------------------------------------------------- */
+  --color-purple:         #9A6FFF;  /* Soft electric purple — consultancy/services accent */
+  --color-purple-muted:   rgba(154, 111, 255, 0.12); /* Purple tint for icon backgrounds */
+
+  /* ---------------------------------------------------------------------------
+     STATUS COLORS
+     ---------------------------------------------------------------------------
+     Used in dashboard for status indicators, form validation, alerts
+     --------------------------------------------------------------------------- */
+  --color-success:        #2ECC71;  /* Success states — green checkmarks, active status */
+  --color-warning:        #F5A623;  /* Warning states — caution badges, pending items */
+  --color-error:          #FF4757;  /* Error states — destructive actions, form errors */
+
+  /* ---------------------------------------------------------------------------
+     GRID / DECORATIVE
+     ---------------------------------------------------------------------------
+     Used for the subtle dot-grid and line-grid background texture
+     --------------------------------------------------------------------------- */
+  --color-grid-dot:       rgba(240, 241, 245, 0.04); /* Hero background grid dots */
+  --color-grid-line:      rgba(240, 241, 245, 0.03); /* Subtle horizontal rules */
+
+  /* ---------------------------------------------------------------------------
+     TYPOGRAPHY SCALE
+     --------------------------------------------------------------------------- */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* ---------------------------------------------------------------------------
+     SPACING & RADIUS
+     --------------------------------------------------------------------------- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------------------
+     TRANSITIONS
+     --------------------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 200ms var(--ease-out-expo);
+  --transition-slow: 400ms var(--ease-out-expo);
+}
+
+/* =============================================================================
+   BASE STYLES
+   ============================================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-acid);
+  color: var(--color-text-inverse);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-acid); }
