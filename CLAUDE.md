@@ -52,4 +52,4 @@ Production uses Rails multi-database with four separate databases: primary, cach
 
 ### CI
 
-GitHub Actions runs four jobs on every PR and push to `main`: `scan_ruby` (Brakeman), `scan_js` (importmap audit), `lint` (RuboCop), and `test` (full suite with Postgres service + Chrome for system tests). Failed system test screenshots are uploaded as artifacts.
+GitHub Actions runs four jobs on every PR and push to `development`: `scan_ruby` (Brakeman), `scan_js` (`npm audit`), `lint` (RuboCop), and `test` (full suite with Postgres service + Chrome for system tests). Failed system test screenshots are uploaded as artifacts.
