@@ -43,7 +43,7 @@
      --------------------------------------------------------------------------- */
   --color-text-primary:   #F0F1F5;  /* Primary text — headings, body, labels */
   --color-text-secondary: #8A8FA8;  /* Secondary text — subtitles, meta info, captions */
-  --color-text-muted:     #4E5268;  /* Muted text — disabled states, placeholder hints */
+  --color-text-muted:     #78797e;  /* Muted text — disabled states, placeholder hints */
   --color-text-inverse:   #060709;  /* Text on acid/bright backgrounds (e.g. button labels) */
 
   /* ---------------------------------------------------------------------------

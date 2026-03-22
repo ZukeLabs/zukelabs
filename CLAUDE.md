@@ -19,7 +19,7 @@ bin/rails test                       # run unit/integration tests
 bin/rails test:system                # run system tests (requires Chrome)
 bin/rails db:test:prepare test test:system  # full CI test run
 bin/rails test test/models/foo_test.rb      # run a single test file
-bin/rubocop -f github                # lint Ruby
+bin/rubocop -f github                # lint Ruby (inherits rubocop-rails-omakase style)
 bin/brakeman --no-pager              # security scan
 ```
 
@@ -42,9 +42,9 @@ Two auth paths:
 ### Frontend Structure
 
 - `app/frontend/entrypoints/application.jsx` — Inertia bootstrap entry point
-- `app/frontend/Pages/` — one file per route (Home, Staff/Login, Staff/Dashboard)
-- `app/frontend/components/` — shared React components
-- `app/frontend/styles/tokens.css` — **single source of truth** for brand design tokens (colors, spacing). Key tokens: `--color-acid` (primary), `--color-purple`, `--color-coral`, `--color-blue`, `--color-bg-base`.
+- `app/frontend/Pages/` — one file per route: `Home`, `Zuken/Login`, `Zuken/Dashboard`, `Zuken/Overview`, `Zuken/Projects`, `Zuken/Team`
+- `app/frontend/components/` — shared components: `Nav`, `DashboardSidebar`, `LogoMark`, `GridBackground`, `Eyebrow`, `ServiceCard`, `ProductCard`
+- `app/frontend/styles/tokens.css` — **single source of truth** for brand design tokens. Key tokens: `--color-acid` (primary green), `--color-purple`, `--color-coral`, `--color-blue`, `--color-bg-base`. Typography: Syne (display), DM Sans (body), DM Mono (code).
 
 ### Production Database
 

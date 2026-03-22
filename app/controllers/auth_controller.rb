@@ -16,10 +16,8 @@ class AuthController < ApplicationController
       return
     end
 
-    session[:user_id]     = auth.uid
-    session[:user_email]  = email
-    session[:user_name]   = auth.info.name
-    session[:user_avatar] = auth.info.image
+    user = User.from_omniauth(auth)
+    session[:user_db_id] = user.id
 
     redirect_to zuken_dashboard_path
   end

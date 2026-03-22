@@ -8,10 +8,7 @@ class ZukenController < ApplicationController
   end
 
   def logout
-    session.delete(:user_id)
-    session.delete(:user_email)
-    session.delete(:user_name)
-    session.delete(:user_avatar)
+    session.delete(:user_db_id)
     redirect_to root_path
   end
 end

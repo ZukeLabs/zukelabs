@@ -7,7 +7,7 @@ import Team from './Team'
 
 // ── Dashboard ────────────────────────────────────────────────────────────────
 
-export default function Dashboard({ user }) {
+export default function Dashboard({ user, members = [] }) {
   const [activeNav, setActiveNav] = useState('Overview')
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -94,7 +94,7 @@ export default function Dashboard({ user }) {
         <main className="dash-main" style={{ flex: 1, padding: '36px 40px', overflowY: 'auto' }}>
           {activeNav === 'Overview' && <Overview user={user} />}
           {activeNav === 'Projects' && <Projects />}
-          {activeNav === 'Team' && <Team />}
+          {activeNav === 'Team' && <Team members={members} />}
         </main>
       </div>
 

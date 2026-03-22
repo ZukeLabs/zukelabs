@@ -19,5 +19,6 @@ Rails.application.routes.draw do
   # Protected dashboard — only accessible when logged in
   scope "/zuken" do
     get "/dashboard", to: "dashboard#index", as: :zuken_dashboard
+    get "/team",      to: "team#index",      as: :zuken_team
   end
 end
