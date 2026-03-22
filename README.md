@@ -18,7 +18,8 @@ cp .env.example .env
 
 | Variable | Description |
 |---|---|
-| `DATABASE_PASSWORD` | Password for your local `saahil` PostgreSQL user |
+| `DATABASE_USERNAME` | Your local PostgreSQL username |
+| `DATABASE_PASSWORD` | Your local PostgreSQL password |
 | `GOOGLE_CLIENT_ID` | OAuth 2.0 Client ID from Google Cloud Console |
 | `GOOGLE_CLIENT_SECRET` | OAuth 2.0 Client Secret from Google Cloud Console |
 
@@ -59,14 +60,14 @@ Only `@zukelabs.com` Google Workspace accounts are permitted.
 
 ---
 
-## Staff Login
+## Zuken Login
 
-The staff portal is hidden from public navigation.
+The zuken portal is hidden from public navigation.
 
-- **URL:** `/staff`
+- **URL:** `/zuken`
 - **Auth:** Google SSO only
 - **Restriction:** `@zukelabs.com` domain only
-- **Dashboard:** `/staff/dashboard` (redirect after login)
+- **Dashboard:** `/zuken/dashboard` (redirect after login)
 
 ---
 
@@ -95,14 +96,14 @@ app/
     styles/tokens.css            ← Design tokens + Tailwind import
     Pages/
       Home.jsx                   ← Public homepage (hero/services/products/about/cta)
-      Staff/
-        Login.jsx                ← Hidden staff login (/staff)
-        Dashboard.jsx            ← Staff dashboard (/staff/dashboard)
+      Zuken/
+        Login.jsx                ← Hidden zuken login (/zuken)
+        Dashboard.jsx            ← Zuken dashboard (/zuken/dashboard)
     components/
       Nav.jsx                    ← Site navigation
   controllers/
     pages_controller.rb          ← Public pages
-    staff_controller.rb          ← Login / logout
+    zuken_controller.rb          ← Login / logout
     auth_controller.rb           ← Google OAuth callback + domain check
     dashboard_controller.rb      ← Protected dashboard
 ```
