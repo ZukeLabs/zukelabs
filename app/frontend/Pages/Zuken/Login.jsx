@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import LogoMark from '../../components/LogoMark'
+import GridBackground from '../../components/GridBackground'
 
 // Google SSO icon
 function GoogleIcon() {
@@ -25,16 +27,7 @@ export default function ZukenLogin({ error }) {
       padding: '32px',
       fontFamily: 'var(--font-body)',
     }}>
-      {/* Subtle grid background */}
-      <div style={{
-        position: 'fixed', inset: 0, zIndex: 0,
-        backgroundImage: `
-          linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px)
-        `,
-        backgroundSize: '60px 60px',
-        pointerEvents: 'none',
-      }} />
+      <GridBackground fixed />
 
       <div style={{
         position: 'relative', zIndex: 1,
@@ -47,18 +40,8 @@ export default function ZukenLogin({ error }) {
         textAlign: 'center',
       }}>
         {/* Logo mark — subtle, no text branding that reveals this is zukelabs.com staff */}
-        <div style={{
-          width: 44, height: 44,
-          background: 'var(--color-acid)',
-          borderRadius: 10,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          margin: '0 auto 32px',
-        }}>
-          <svg width="22" height="22" viewBox="0 0 16 16" fill="none">
-            <path d="M3 13L8 3L13 13H10L8 9L6 13H3Z" fill="var(--color-text-inverse)" />
-          </svg>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 32 }}>
+          <LogoMark size={44} />
         </div>
 
         <h1 style={{

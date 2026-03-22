@@ -1,25 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import Nav from '../components/Nav'
-
-/* ─── Reusable badge label ─────────────────────────────────────────── */
-function Eyebrow({ children, color = 'var(--color-acid)' }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
-      <span style={{
-        display: 'inline-block', width: 6, height: 6,
-        borderRadius: '50%', background: color, flexShrink: 0,
-      }} />
-      <span style={{
-        fontFamily: 'var(--font-mono)',
-        fontSize: 11,
-        fontWeight: 500,
-        color,
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase',
-      }}>{children}</span>
-    </div>
-  )
-}
+import Eyebrow from '../components/Eyebrow'
+import GridBackground from '../components/GridBackground'
+import LogoMark from '../components/LogoMark'
+import ServiceCard from '../components/ServiceCard'
+import ProductCard from '../components/ProductCard'
 
 /* ─── Services section ─────────────────────────────────────────────── */
 const SERVICES = [
@@ -114,139 +99,6 @@ const STATS = [
   { val: '100%', label: 'Remote-first team' },
 ]
 
-/* ─── Card ──────────────────────────────────────────────────────────── */
-function ServiceCard({ service }) {
-  const [hovered, setHovered] = useState(false)
-  return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: hovered ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)',
-        border: `1px solid ${hovered ? 'var(--color-border-acid)' : 'var(--color-border)'}`,
-        borderRadius: 'var(--radius-lg)',
-        padding: '28px 28px 32px',
-        cursor: 'default',
-        transition: 'background var(--transition-base), border-color var(--transition-base), transform var(--transition-base)',
-        transform: hovered ? 'translateY(-3px)' : 'none',
-      }}
-    >
-      <div style={{
-        width: 44, height: 44,
-        background: service.bg,
-        borderRadius: 'var(--radius-md)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: 20, marginBottom: 20,
-        color: service.color,
-      }}>
-        {service.icon}
-      </div>
-      <h3 style={{
-        fontFamily: 'var(--font-display)',
-        fontSize: 17,
-        fontWeight: 600,
-        color: 'var(--color-text-primary)',
-        marginBottom: 10,
-        lineHeight: 1.3,
-      }}>
-        {service.title}
-      </h3>
-      <p style={{
-        fontSize: 14,
-        color: 'var(--color-text-secondary)',
-        lineHeight: 1.7,
-      }}>
-        {service.desc}
-      </p>
-    </div>
-  )
-}
-
-/* ─── Product Card ──────────────────────────────────────────────────── */
-function ProductCard({ product }) {
-  const [hovered, setHovered] = useState(false)
-  return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        background: 'var(--color-bg-card)',
-        border: `1px solid ${hovered ? product.accent + '4D' : 'var(--color-border)'}`,
-        borderRadius: 'var(--radius-xl)',
-        padding: '36px',
-        position: 'relative',
-        overflow: 'hidden',
-        cursor: 'default',
-        transition: 'border-color var(--transition-base), transform var(--transition-base)',
-        transform: hovered ? 'translateY(-4px)' : 'none',
-      }}
-    >
-      {/* Top accent line */}
-      <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-        background: product.accent,
-        opacity: hovered ? 1 : 0.4,
-        transition: 'opacity var(--transition-base)',
-      }} />
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          fontWeight: 500,
-          color: product.accent,
-          letterSpacing: '0.1em',
-          textTransform: 'uppercase',
-          background: product.accent + '1A',
-          padding: '3px 10px',
-          borderRadius: 'var(--radius-full)',
-        }}>
-          {product.tag}
-        </span>
-        <span style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          color: product.statusColor,
-          letterSpacing: '0.08em',
-          display: 'flex',
-          alignItems: 'center',
-          gap: 5,
-        }}>
-          <span style={{ width: 5, height: 5, borderRadius: '50%', background: product.statusColor, display: 'inline-block' }} />
-          {product.status}
-        </span>
-      </div>
-
-      <h3 style={{
-        fontFamily: 'var(--font-display)',
-        fontSize: 26,
-        fontWeight: 800,
-        color: 'var(--color-text-primary)',
-        letterSpacing: '-0.02em',
-        marginBottom: 4,
-      }}>
-        {product.name}
-      </h3>
-      <p style={{
-        fontFamily: 'var(--font-display)',
-        fontSize: 13,
-        fontWeight: 500,
-        color: product.accent,
-        marginBottom: 16,
-      }}>
-        {product.tagline}
-      </p>
-      <p style={{
-        fontSize: 14,
-        color: 'var(--color-text-secondary)',
-        lineHeight: 1.7,
-      }}>
-        {product.desc}
-      </p>
-    </div>
-  )
-}
-
 /* ─── Main Page ─────────────────────────────────────────────────────── */
 export default function Home() {
   const heroRef = useRef(null)
@@ -285,18 +137,7 @@ export default function Home() {
           '--my': '0px',
         }}
       >
-        {/* Grid background */}
-        <div style={{
-          position: 'absolute', inset: 0, zIndex: 0,
-          backgroundImage: `
-            radial-gradient(circle at 50% 50%, rgba(202,255,51,0.05) 0%, transparent 60%),
-            linear-gradient(var(--color-grid-line) 1px, transparent 1px),
-            linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px)
-          `,
-          backgroundSize: '100% 100%, 60px 60px, 60px 60px',
-          transform: 'translate(calc(var(--mx) * 0.3), calc(var(--my) * 0.3))',
-          transition: 'transform 0.1s linear',
-        }} />
+        <GridBackground radialGlow parallax />
 
         {/* Glow blob */}
         <div style={{
@@ -304,7 +145,7 @@ export default function Home() {
           top: '30%', left: '50%',
           transform: 'translate(-50%, -50%)',
           width: 600, height: 400,
-          background: 'radial-gradient(ellipse, rgba(202,255,51,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(202,255,51,0.15) 0%, transparent 70%)',
           zIndex: 0,
           pointerEvents: 'none',
         }} />
@@ -627,7 +468,7 @@ export default function Home() {
           bottom: '0%', left: '50%',
           transform: 'translate(-50%, 50%)',
           width: 800, height: 400,
-          background: 'radial-gradient(ellipse, rgba(202,255,51,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(202,255,51,0.10) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
@@ -685,18 +526,7 @@ export default function Home() {
         gap: 16,
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{
-            width: 22, height: 22,
-            background: 'var(--color-acid)',
-            borderRadius: 4,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-              <path d="M3 13L8 3L13 13H10L8 9L6 13H3Z" fill="var(--color-text-inverse)" />
-            </svg>
-          </span>
+          <LogoMark size={22} />
           <span style={{
             fontFamily: 'var(--font-display)',
             fontSize: 14,

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import LogoMark from './LogoMark'
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -41,19 +42,7 @@ export default function Nav() {
       }}>
         {/* Logo */}
         <a href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{
-            width: 28,
-            height: 28,
-            background: 'var(--color-acid)',
-            borderRadius: 6,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M3 13L8 3L13 13H10L8 9L6 13H3Z" fill="var(--color-text-inverse)" />
-            </svg>
-          </span>
+          <LogoMark size={28} />
           <span style={{
             fontSize: 18,
             fontWeight: 700,
