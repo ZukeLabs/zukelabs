@@ -6,7 +6,9 @@ const MONTHS  = ['January', 'February', 'March', 'April', 'May', 'June',
                  'July', 'August', 'September', 'October', 'November', 'December']
 
 const THIS_YEAR = new Date().getFullYear()
-const YEAR_RANGE = Array.from({ length: 11 }, (_, i) => THIS_YEAR + i)
+const YEAR_RANGE = Array.from({ length: 10 }, (_, i) => THIS_YEAR - i)
+const MIN_YEAR = THIS_YEAR - 9
+const MAX_YEAR = THIS_YEAR
 
 // Parse YYYY-MM-DD → local Date (avoids UTC off-by-one)
 function parseIso(iso) {
@@ -47,8 +49,11 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
     return () => document.removeEventListener('mousedown', handler)
   }, [open])
 
-  const prevMonth = () => setCursor(c => new Date(c.getFullYear(), c.getMonth() - 1, 1))
-  const nextMonth = () => setCursor(c => new Date(c.getFullYear(), c.getMonth() + 1, 1))
+  const atMin = cursor.getFullYear() === MIN_YEAR && cursor.getMonth() === 0
+  const atMax = cursor.getFullYear() === MAX_YEAR && cursor.getMonth() === 11
+
+  const prevMonth = () => { if (!atMin) setCursor(c => new Date(c.getFullYear(), c.getMonth() - 1, 1)) }
+  const nextMonth = () => { if (!atMax) setCursor(c => new Date(c.getFullYear(), c.getMonth() + 1, 1)) }
 
   const selectDay = (day) => {
     onChange(toIso(new Date(cursor.getFullYear(), cursor.getMonth(), day)))
@@ -126,7 +131,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
 
           {/* Month navigation */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-            <button type="button" onClick={prevMonth} style={navBtn}>‹</button>
+            <button type="button" onClick={prevMonth} disabled={atMin} style={{ ...navBtn, ...(atMin ? navBtnDisabled : {}) }}>‹</button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: 13, fontWeight: 700, color: 'var(--color-text-primary)' }}>
                 {MONTHS[cursor.getMonth()]}
@@ -150,7 +155,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
                 {YEAR_RANGE.map(y => <option key={y} value={y}>{y}</option>)}
               </select>
             </div>
-            <button type="button" onClick={nextMonth} style={navBtn}>›</button>
+            <button type="button" onClick={nextMonth} disabled={atMax} style={{ ...navBtn, ...(atMax ? navBtnDisabled : {}) }}>›</button>
           </div>
 
           {/* Weekday headers */}
@@ -210,4 +215,9 @@ const navBtn = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+}
+
+const navBtnDisabled = {
+  opacity: 0.25,
+  cursor: 'not-allowed',
 }

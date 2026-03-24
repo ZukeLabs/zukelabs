@@ -34,16 +34,22 @@ Rails handles routing and data; Inertia.js bridges to React for rendering — no
 ### Authentication
 
 Two auth paths:
-1. **Google OAuth** (`auth_controller.rb`) — restricted to `@zukelabs.com` domain via the `hd` parameter in OmniAuth config. Sets `session[:user]` on success.
+1. **Google OAuth** (`auth_controller.rb`) — restricted to `@zukelabs.com` domain via the `hd` parameter in OmniAuth config. Sets `session[:user_db_id]` on success. Uses `User.from_omniauth(auth)` to create/update the user record.
 2. **Staff login** (`zuken_controller.rb`) — `/zuken` route with a hidden login page.
 
-`ApplicationController` provides `current_user` (reads session) and `require_zuken!` (before_action for protected routes).
+`ApplicationController` provides `current_user` (reads `session[:user_db_id]`) and `require_zuken!` (before_action for protected routes).
+
+### Models
+
+- **User** — `uid` + `provider` + `email` (unique). Factory: `User.from_omniauth(auth)`.
+- **Project** — `enum :project_type { inhouse: 0, consultancy: 1 }`, `enum :status { ongoing: 0, completed: 1 }`. `tech_stack` is a PostgreSQL string array. Custom validation: `finished_at` must be after `started_at`.
 
 ### Frontend Structure
 
 - `app/frontend/entrypoints/application.jsx` — Inertia bootstrap entry point
 - `app/frontend/Pages/` — one file per route: `Home`, `Zuken/Login`, `Zuken/Dashboard`, `Zuken/Overview`, `Zuken/Projects`, `Zuken/Team`
-- `app/frontend/components/` — shared components: `Nav`, `DashboardSidebar`, `LogoMark`, `GridBackground`, `Eyebrow`, `ServiceCard`, `ProductCard`
+- `app/frontend/components/` — shared UI: `Nav`, `DashboardSidebar`, `LogoMark`, `GridBackground`, `Eyebrow`, `ServiceCard`, `ProductCard`, `DeleteModal`, `SlideOver`, `DatePicker`, `FormField`, `Badge`, `TagInput`
+- `app/frontend/components/projects/` — project feature components split into `ProjectRow`, `ProjectDrawer`, `ProjectFilters`, `constants.js`. New dashboard features should follow this pattern: one subdirectory per feature with a `constants.js`.
 - `app/frontend/styles/tokens.css` — **single source of truth** for brand design tokens. Key tokens: `--color-acid` (primary green), `--color-purple`, `--color-coral`, `--color-blue`, `--color-bg-base`. Typography: Syne (display), DM Sans (body), DM Mono (code).
 
 ### Production Database
