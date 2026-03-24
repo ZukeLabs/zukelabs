@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { router } from '@inertiajs/react'
 import LogoMark from '../../components/LogoMark'
 import DashboardSidebar from '../../components/DashboardSidebar'
 import Overview from './Overview'
@@ -7,9 +8,28 @@ import Team from './Team'
 
 // ── Dashboard ────────────────────────────────────────────────────────────────
 
+const TABS = ['Overview', 'Projects', 'Team']
+const getTabFromHash = () => {
+  const hash = window.location.hash.slice(1)
+  return TABS.includes(hash) ? hash : 'Overview'
+}
+
 export default function Dashboard({ user, members = [], projects = [] }) {
-  const [activeNav, setActiveNav] = useState('Overview')
+  const [activeNav, setActiveNav] = useState(getTabFromHash)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleNavChange = (tab) => {
+    setActiveNav(tab)
+    window.location.hash = tab
+  }
+
+  useEffect(() => {
+    const poll = () => {
+      if (!document.hidden) router.reload({ only: ['projects', 'members'] })
+    }
+    const id = setInterval(poll, 30_000)
+    return () => clearInterval(id)
+  }, [])
 
   const handleLogout = () => {
     const form = document.createElement('form')
@@ -38,7 +58,7 @@ export default function Dashboard({ user, members = [], projects = [] }) {
     }}>
       <DashboardSidebar
         activeNav={activeNav}
-        onNavChange={setActiveNav}
+        onNavChange={handleNavChange}
         user={user}
         onLogout={handleLogout}
         mobileOpen={mobileOpen}

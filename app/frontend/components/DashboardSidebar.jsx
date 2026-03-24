@@ -12,7 +12,7 @@ function SidebarContent({ activeNav, onNavChange, user, onLogout, onClose }) {
     <>
       {/* Logo */}
       <div style={{ padding: '0 20px 28px', borderBottom: '1px solid var(--color-border)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
           <LogoMark size={26} />
           <span style={{
             fontFamily: 'var(--font-display)',
@@ -22,7 +22,7 @@ function SidebarContent({ activeNav, onNavChange, user, onLogout, onClose }) {
           }}>
             ZukeLabs
           </span>
-        </div>
+        </a>
         <div style={{
           fontFamily: 'var(--font-mono)',
           fontSize: 9,

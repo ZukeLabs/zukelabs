@@ -57,26 +57,17 @@ const PRODUCTS = [
   {
     tag: 'SaaS',
     name: 'FlowDesk',
-    tagline: 'Customer support, reinvented.',
-    desc: 'An AI-first helpdesk platform that resolves tickets faster, surfaces insights instantly, and keeps your team in flow.',
-    status: 'Live',
-    statusColor: 'var(--color-success)',
-    accent: 'var(--color-acid)',
-  },
-  {
-    tag: 'Dev Tool',
-    name: 'Stackblip',
-    tagline: 'Observe every service, effortlessly.',
-    desc: 'A lightweight observability layer for distributed systems. Traces, metrics, and alerts — unified in one clean interface.',
-    status: 'Beta',
+    tagline: 'Enterprise resource planning, reinvented.',
+    desc: 'An AI-first ERP platform that automates workflows, surfaces insights instantly, and keeps your team in flow.',
+    status: 'In Development',
     statusColor: 'var(--color-warning)',
     accent: 'var(--color-blue)',
   },
   {
-    tag: 'Platform',
-    name: 'Luma Forms',
-    tagline: 'Forms that convert.',
-    desc: 'Drag-and-drop form builder with conditional logic, payments, and analytics baked in. No code required.',
+    tag: 'SaaS',
+    name: 'ChefQuest',
+    tagline: 'Gamifying cooking.',
+    desc: 'A gamified cooking platform that helps you learn to cook new recipes.',
     status: 'Coming Soon',
     statusColor: 'var(--color-text-muted)',
     accent: 'var(--color-coral)',
@@ -145,7 +136,7 @@ export default function Home() {
           top: '30%', left: '50%',
           transform: 'translate(-50%, -50%)',
           width: 600, height: 400,
-          background: 'radial-gradient(ellipse, rgba(202,255,51,0.15) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(202,255,51,0.05) 0%, transparent 10%)',
           zIndex: 0,
           pointerEvents: 'none',
         }} />
@@ -378,19 +369,26 @@ export default function Home() {
       </section>
 
       {/* ═══ ABOUT / VALUES ════════════════════════════════════════════ */}
-      <section id="about" style={{
+      <style>{`
+        .about-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 64px;
+          align-items: start;
+        }
+        @media (max-width: 768px) {
+          .about-section { padding: 64px 20px !important; }
+          .about-grid { grid-template-columns: 1fr; gap: 48px; }
+        }
+      `}</style>
+      <section id="about" className="about-section" style={{
         padding: '100px 32px',
         background: 'var(--color-bg-raised)',
         borderTop: '1px solid var(--color-border)',
         borderBottom: '1px solid var(--color-border)',
       }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))',
-            gap: 64,
-            alignItems: 'start',
-          }}>
+          <div className="about-grid">
             <div>
               <Eyebrow>About ZukeLabs</Eyebrow>
               <h2 style={{

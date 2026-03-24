@@ -15,7 +15,7 @@ export default function GridBackground({ fixed = false, radialGlow = false, para
       inset: 0,
       zIndex: 0,
       backgroundImage: radialGlow
-        ? `radial-gradient(circle at 50% 50%, rgba(202,255,51,0.12) 0%, transparent 60%),
+        ? `radial-gradient(circle at 50% 50%, rgba(202,255,51,0.09) 0%, transparent 60%),
            linear-gradient(var(--color-grid-line) 1px, transparent 1px),
            linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px)`
         : `linear-gradient(var(--color-grid-line) 1px, transparent 1px),
